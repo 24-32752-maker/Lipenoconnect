@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lipeño HealthConnect</title>
+
+  <!-- Leaflet (map library) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <button id="btnMenu" class="icon-btn only-mobile" aria-label="Toggle sidebar">☰</button>
+
+    <div class="brand">
+      <span class="brand-logo">✚</span>
+      <div class="brand-text">
+        <strong>Lipeño HealthConnect</strong>
+        <small>Lipa City Healthcare Map</small>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search facility, barangay, or service…" autocomplete="off" />
+      <div id="searchSuggest" class="suggest hidden"></div>
+    </div>
+
+    <div class="topbar-actions">
+      <select id="baseMapSelect" title="Map style" aria-label="Map style">
+        <option value="standard">Standard</option>
+        <option value="satellite">Satellite</option>
+      </select>
+      <button id="btnEmergency" class="btn btn-danger" title="Emergency numbers">🚨 Emergency</button>
+      <button id="btnTheme" class="icon-btn" title="Toggle light / dark" aria-label="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="sidebar" class="sidebar">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="filters">Filters</button>
+        <button class="tab" data-tab="results">Results <span id="resultsBadge" class="badge">0</span></button>
+        <button class="tab" data-tab="saved">Saved <span id="savedBadge" class="badge">0</span></button>
+      </nav>
+
+      <!-- TAB: FILTERS -->
+      <section id="tab-filters" class="tab-panel active">
+
+        <div class="filter-group">
+          <div class="group-head">
+            <h3>Facility type</h3>
+            <span class="group-actions">
+              <button class="link-btn" data-select-all="types">Select all</button>
+              <button class="link-btn" data-clear="types">Clear</button>
+            </span>
+          </div>
+          <div id="typeFilters" class="filter-list"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="group-head">
+            <h3>Services offered</h3>
+            <span class="group-actions">
+              <button class="link-btn" data-clear="services">Clear</button>
+            </span>
+          </div>
+          <p class="hint">Facility must offer <em>all</em> selected services.</p>
+          <div id="serviceFilters" class="filter-list"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="group-head"><h3>Availability</h3></div>
+          <label class="check-row">
+            <input type="checkbox" id="openNowToggle" />
+            <span class="check-label">🟢 Open now only</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="open24Toggle" />
+            <span class="check-label">🕑 24-hour facilities only</span>
+          </label>
+        </div>
+
+        <button id="btnResetFilters" class="btn btn-ghost block">Reset all filters</button>
+      </section>
+
+      <!-- TAB: RESULTS -->
+      <section id="tab-results" class="tab-panel">
+        <div id="resultsList" class="card-list"></div>
+      </section>
+
+      <!-- TAB: SAVED -->
+      <section id="tab-saved" class="tab-panel">
+        <div id="savedList" class="card-list"></div>
+      </section>
+    </aside>
+
+    <!-- ============ MAP ============ -->
+    <div class="map-wrap">
+      <div id="map" aria-label="Healthcare facilities map"></div>
+
+      <!-- floating map buttons -->
+      <div class="map-fab">
+        <button id="btnLocate" class="fab" title="Find my location">📍</button>
+        <button id="btnFit" class="fab" title="Fit all results">⤢</button>
+        <button id="btnHome" class="fab" title="Reset view to Lipa City">🏠</button>
+      </div>
+
+      <!-- route summary bar -->
+      <div id="routeBar" class="route-bar hidden">
+        <div>
+          <strong id="routeTo"></strong>
+          <span id="routeInfo"></span>
+        </div>
+        <button id="btnClearRoute" class="btn btn-ghost">✕ Clear route</button>
+      </div>
+
+      <!-- empty-state message (shown when there is no facility data) -->
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No facilities to show</h3>
+        <p>Add records in <code>data/facilities.js</code> or adjust your filters.</p>
+      </div>
+
+      <!-- ============ FACILITY DETAIL PANEL ============ -->
+      <aside id="detailPanel" class="detail hidden" aria-live="polite">
+        <button id="btnCloseDetail" class="icon-btn close" aria-label="Close">✕</button>
+        <div id="detailBody"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============ EMERGENCY MODAL ============ -->
+  <div id="emergencyModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="icon-btn close" data-close-modal aria-label="Close">✕</button>
+      <h2>🚨 Emergency contacts</h2>
+      <ul id="emergencyList" class="emergency-list"></ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/facilities.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
